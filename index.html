@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PI SMART ANALYZER PRO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Sarabun:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f0f2f5;
+            --primary: #2563eb;
+            --secondary: #64748b;
+            --success: #10b981;
+            --danger: #ef4444;
+            /* Stage Colors */
+            --st1: #f97316; --st2: #ea580c; --st3: #dc2626; 
+            --st4: #7c3aed; --unstage: #1e293b; --dti: #475569;
+        }
+
+        * { 
+            box-sizing: border-box; 
+            -webkit-tap-highlight-color: transparent; 
+            transition: all 0.2s ease;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+            margin: 0;
+            padding: 15px;
+            color: #1e293b;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(15px);
+            padding: 30px 20px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(20px, 6vw, 28px);
+            background: linear-gradient(90deg, #1e293b, #2563eb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+        }
+
+        .tagline {
+            font-size: 12px;
+            color: var(--secondary);
+            letter-spacing: 1px;
+            margin-top: 5px;
+            text-transform: uppercase;
+        }
+
+        .grid { 
+            display: grid; 
+            grid-template-columns: 1fr; 
+            gap: 15px; 
+            margin-top: 20px;
+        }
+
+        @media (min-width: 600px) {
+            .grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .card {
+            background: white;
+            padding: 18px;
+            border-radius: 18px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        label {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            color: #334155;
+            font-size: 14px;
+        }
+
+        select {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: 2px solid #f1f5f9;
+            background-color: #f8fafc;
+            font-size: 16px;
+            font-family: 'Sarabun', sans-serif;
+            cursor: pointer;
+            outline: none;
+        }
+
+        select:focus { border-color: var(--primary); background: white; }
+
+        /* Button Group */
+        .btn-group {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            padding: 18px;
+            border: none;
+            border-radius: 18px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-analyze {
+            background: #1e293b;
+            color: white;
+            box-shadow: 0 8px 15px rgba(30, 41, 59, 0.2);
+        }
+
+        .btn-reset {
+            background: #f1f5f9;
+            color: #64748b;
+            border: 1px solid #e2e8f0;
+        }
+
+        .btn:active { transform: scale(0.96); }
+        .btn-analyze:hover { background: var(--primary); }
+        .btn-reset:hover { background: #e2e8f0; color: #1e293b; }
+
+        #resultArea {
+            margin-top: 30px;
+            display: none;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .result-card {
+            border-radius: 22px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .result-header {
+            padding: 20px;
+            color: white;
+            font-size: clamp(18px, 5vw, 22px);
+            font-weight: 700;
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .result-body { padding: 25px 20px; }
+
+        .info-tag {
+            display: inline-block;
+            background: #f1f5f9;
+            padding: 6px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+        }
+
+        .sub-title {
+            font-weight: 700;
+            color: #1e293b;
+            margin: 20px 0 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 16px;
+        }
+
+        ul { list-style: none; padding: 0; margin: 0; }
+
+        li {
+            background: #f8fafc;
+            margin-bottom: 10px;
+            padding: 14px 16px;
+            border-radius: 14px;
+            font-size: 15px;
+            line-height: 1.5;
+            border-left: 4px solid #e2e8f0;
+            display: flex;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>PI SMART ANALYZER ✨</h1>
+        <div class="tagline">Smartphone & iPad Optimized</div>
+    </header>
+    
+    <div class="grid">
+        <div class="card">
+            <label>🔍 1. การประเมินผิวหนัง</label>
+            <select id="q1">
+                <option value="">-- เลือกอาการ --</option>
+                <option value="intact_red">🔴 ผิวสมบูรณ์ แต่มีรอยแดง</option>
+                <option value="partial_loss">🩹 แผลตื้น/ตุ่มพองใส</option>
+                <option value="purple_bruise">🟣 ผิวม่วงคล้ำ/ถุงน้ำเลือด</option>
+                <option value="full_loss">⚠️ สูญเสียผิวหนังทั้งหมด</option>
+            </select>
+        </div>
+        <div class="card">
+            <label>📏 2. ความลึกที่พบ</label>
+            <select id="q2">
+                <option value="">-- เลือกความลึก --</option>
+                <option value="fat">🟡 เห็นชั้นไขมัน (Fat)</option>
+                <option value="muscle_bone">⚪ เห็นกล้ามเนื้อ/เอ็น/กระดูก</option>
+                <option value="slough_eschar">🌑 มีเนื้อตาย (Slough/Eschar)</option>
+                <option value="dermis">💖 เห็นชั้นหนังแท้สีชมพู</option>
+                <option value="none">✨ ผิวหนังยังไม่เปิด</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="card" style="margin-top:15px;">
+        <label>✨ 3. ลักษณะเพิ่มเติม</label>
+        <select id="q3">
+            <option value="none">-- ไม่มีลักษณะพิเศษ --</option>
+            <option value="tunnel">🕳️ มีโพรงชอนไช (Tunneling)</option>
+            <option value="stable_eschar">👣 เนื้อตายดำแห้งที่ส้นเท้า</option>
+        </select>
+    </div>
+
+    <div class="btn-group">
+        <button class="btn btn-analyze" onclick="analyzePI()">GENERATE PLAN ✨</button>
+        <button class="btn btn-reset" onclick="resetForm()">RESET 🔄</button>
+    </div>
+
+    <div id="resultArea">
+        <div class="result-card">
+            <div id="header" class="result-header"></div>
+            <div class="result-body">
+                <div class="info-tag" id="definition"></div>
+                
+                <div class="sub-title">📑 Assessment Checklist</div>
+                <ul id="assessmentList"></ul>
+
+                <div class="sub-title">🛡️ Nursing Intervention</div>
+                <ul id="interventionList"></ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function resetForm() {
+        document.getElementById('q1').value = "";
+        document.getElementById('q2').value = "";
+        document.getElementById('q3').value = "none";
+        document.getElementById('resultArea').style.display = "none";
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function analyzePI() {
+        const q1 = document.getElementById('q1').value;
+        const q2 = document.getElementById('q2').value;
+        const q3 = document.getElementById('q3').value;
+
+        if(!q1 || !q2) { alert("กรุณาเลือกข้อมูลให้ครบถ้วนก่อนวิเคราะห์ครับ 😊"); return; }
+
+        let res = { title: "", color: "", def: "", assess: [], inter: [] };
+
+        // --- คง LOGIC เดิมของคุณไว้ 100% ---
+        if (q2 === "slough_eschar") {
+            res = {
+                title: "UNSTAGEABLE", color: "var(--unstage)",
+                def: "สูญเสียผิวหนังทั้งหมด แต่ถูกปกคลุมด้วยเนื้อตาย ทำให้ระบุความลึกไม่ได้",
+                assess: ["ไม่สามารถระบุระยะที่แท้จริงได้จนกว่าจะกำจัดเนื้อตายออก", "ตรวจประเมินขอบแผลว่ามีการอักเสบหรือการสะสมของน้ำเหลืองใต้แผลหรือไม่"],
+                inter: [
+                    "หากเป็นเนื้อตายแห้ง (Stable Eschar) ที่ส้นเท้า 'ห้ามตัดออก' ให้ปล่อยไว้เป็นสิ่งปกคลุมธรรมชาติ",
+                    "ปรึกษาแพทย์เพื่อทำ Debridement (ยกเว้นกรณีส้นเท้าที่แห้ง)",
+                    "ใช้วัสดุปิดแผลที่ช่วยย่อยเนื้อตาย (Autolytic Debridement) เช่น Hydrogel"
+                ]
+            };
+        } else if (q2 === "muscle_bone" || q3 === "tunnel") {
+            res = {
+                title: "STAGE 4", color: "var(--st4)",
+                def: "สูญเสียผิวหนังและเนื้อเยื่อทั้งหมด เห็นกล้ามเนื้อ เส้นเอ็น หรือกระดูกชัดเจน",
+                assess: ["วัดความกว้าง ยาว และความลึกของโพรงแผล (Tunneling) โดยใช้ไม้พันสำลีปลอดเชื้อ", "เฝ้าระวังอาการแสดงของกระดูกอักเสบ (Osteomyelitis)"],
+                inter: [
+                    "ทำความสะอาดแผลด้วย Normal Saline",
+                    "Packing แผลในส่วนที่เป็นโพรงเพื่อลด Dead space (ไม่แน่นจนเกินไป)",
+                    "ใช้อุปกรณ์ลดแรงกดทับประสิทธิภาพสูง (เช่น ที่นอนลมแบบเปลี่ยนจุดรับแรง)",
+                    "พลิกตัวทุก 2 ชม. ในท่าตะแคง 30 องศา"
+                ]
+            };
+        } else if (q2 === "fat") {
+            res = {
+                title: "STAGE 3", color: "var(--st3)",
+                def: "สูญเสียผิวหนังทั้งหมด เห็นชั้นไขมัน แต่ยังไม่ถึงกล้ามเนื้อหรือกระดูก",
+                assess: ["ตรวจหาโพรงชอนไช (Undermining)", "ประเมินปริมาณและลักษณะของสิ่งคัดหลั่ง (Exudate)"],
+                inter: [
+                    "จัดการสิ่งคัดหลั่งโดยใช้วัสดุปิดแผลที่ดูดซับได้ดี (เช่น Foam หรือ Alginate)",
+                    "ดูแลโภชนาการ: เสริมโปรตีนและวิตามินเพื่อกระตุ้นการสร้างเนื้อเยื่อ",
+                    "รักษาความสะอาดรอบๆ แผลเพื่อป้องกันการติดเชื้อลุกลาม"
+                ]
+            };
+        } else if (q1 === "purple_bruise") {
+            res = {
+                title: "DEEP TISSUE INJURY (DTI)", color: "var(--dti)",
+                def: "บาดเจ็บเนื้อเยื่อส่วนลึก (ผิวอาจเปิดหรือไม่ก็ได้) มีสีม่วงคล้ำหรือแดงเข้ม",
+                assess: ["ประเมินอุณหภูมิผิวหนัง (อาจร้อนหรือเย็นกว่ารอบๆ)", "ติดตามการเปลี่ยนแปลงใกล้ชิด เพราะแผลอาจเปลี่ยนเป็นระดับ 3-4 ได้รวดเร็ว"],
+                inter: [
+                    "**ห้ามนวด** บริเวณที่สีผิวเปลี่ยนเด็ดขาด",
+                    "ลดแรงกดทับบริเวณนั้นแบบ 100% (Off-loading)",
+                    "หากผิวหนังเปิด ให้ดูแลตามระดับความลึกที่ตรวจพบ"
+                ]
+            };
+        } else if (q1 === "partial_loss" || q2 === "dermis") {
+            res = {
+                title: "STAGE 2", color: "var(--st2)",
+                def: "สูญเสียผิวหนังชั้นนอก (Dermis) แผลตื้น พื้นแผลสีชมพู หรือเป็นตุ่มน้ำใส",
+                assess: ["แยกแยะจากแผลที่เกิดจากความเปียกชื้น (MASD) หรือแผลเทปดึงฉีก", "ตรวจดูว่ามีเนื้อตายสีเหลืองหรือไม่ (ถ้ามีจะกลายเป็น Stage 3 ทันที)"],
+                inter: [
+                    "ปิดแผลด้วยวัสดุปิดแผลกลุ่ม Hydrocolloid หรือ Foam บางเพื่อรักษาความชุ่มชื้น",
+                    "ระวังแรงครูด (Shear) และแรงเสียดสีขณะเคลื่อนย้ายผู้ป่วย",
+                    "ห้ามใช้ Alcohol เช็ดที่ก้นแผล"
+                ]
+            };
+        } else {
+            res = {
+                title: "STAGE 1", color: "var(--st1)",
+                def: "ผิวหนังยังสมบูรณ์ แต่มีรอยแดงเฉพาะจุดที่กดแล้วไม่จางหาย",
+                assess: ["เปรียบเทียบกับผิวหนังรอบๆ เรื่องสีและอุณหภูมิ", "ใช้การทดสอบกดจาง (Blanch test)"],
+                inter: [
+                    "ทา Barrier cream หรือผลิตภัณฑ์เคลือบผิวเพื่อลดแรงเสียดทาน",
+                    "ใช้อุปกรณ์พยุงเพื่อลดแรงกดที่ปุ่มกระดูก",
+                    "ตรวจสอบความสะอาดและแห้งของผ้าปูที่นอน"
+                ]
+            };
+        }
+
+        document.getElementById('resultArea').style.display = "block";
+        const header = document.getElementById('header');
+        header.innerText = "⭐ " + res.title;
+        header.style.backgroundColor = res.color;
+        document.getElementById('definition').innerText = "💡 คำนิยาม: " + res.def;
+        
+        document.getElementById('assessmentList').innerHTML = res.assess.map(i => `<li><div>🔹</div> ${i}</li>`).join('');
+        document.getElementById('interventionList').innerHTML = res.inter.map(i => `<li><div>🛡️</div> ${i}</li>`).join('');
+        
+        document.querySelectorAll('li').forEach(item => item.style.borderLeftColor = res.color);
+
+        window.scrollTo({ top: document.getElementById('resultArea').offsetTop - 20, behavior: 'smooth' });
+    }
+</script>
+</body>
+</html>
